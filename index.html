@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Color Puzzle Game</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="./logo.png" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="music-control">
+        <button id="music-btn" class="music-btn" title="Включить музыку">
+          🎵
+        </button>
+        <audio id="background-music" loop>
+          <source src="./baobab.mp3" type="audio/mpeg" />
+          Ваш браузер не поддерживает аудио элемент.
+        </audio>
+      </div>
+
+      <div class="language-selector">
+        <button class="lang-btn active" data-lang="ru">Русский</button>
+        <button class="lang-btn" data-lang="en">English</button>
+      </div>
+
+      <header>
+        <h1 data-i18n="title">🎨 Цветовая комбинация</h1>
+        <p class="subtitle" data-i18n="subtitle">
+          Соберите узор в соответствии с образцом
+        </p>
+      </header>
+
+      <div class="size-selector">
+        <h3 data-i18n="selectSize">Выберите размер поля:</h3>
+        <div class="size-options">
+          <button class="size-option active" data-size="4">4×4</button>
+          <button class="size-option" data-size="8">8×8</button>
+          <button class="size-option" data-size="16">16×16</button>
+          <button class="size-option" data-size="8-cat" data-i18n="humanButton">
+            👤 Человек 8×8
+          </button>
+        </div>
+      </div>
+
+      <div class="game-wrapper">
+        <div class="target-section">
+          <h2 data-i18n="pattern">Образец</h2>
+          <div class="target-grid" id="target-grid"></div>
+        </div>
+
+        <div class="game-section">
+          <h2 data-i18n="gameField">Игровое поле</h2>
+          <div class="game-grid" id="game-grid"></div>
+        </div>
+
+        <div class="palette-section">
+          <h2 data-i18n="colorPalette">Палитра цветов</h2>
+          <div class="color-palette" id="color-palette"></div>
+          <div class="mixing-area">
+            <div class="mix-slots">
+              <div class="color-slot" id="mix-slot-1"></div>
+              <div class="mix-plus">+</div>
+              <div class="color-slot" id="mix-slot-2"></div>
+              <div class="mix-equals">=</div>
+              <div class="color-slot result-slot" id="mix-result"></div>
+            </div>
+            <button id="mix-btn" class="btn mix-btn" data-i18n="mixButton">
+              Смешать
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="check-btn" class="btn primary" data-i18n="checkButton">
+          Проверить
+        </button>
+        <button id="reset-btn" class="btn secondary" data-i18n="newGameButton">
+          Новая игра
+        </button>
+        <button id="hint-btn" class="btn tertiary" data-i18n="hintButton">
+          Подсказка
+        </button>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-label" data-i18n="movesLabel">Ходы:</span>
+          <span id="moves-count">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label" data-i18n="timeLabel">Время:</span>
+          <span id="timer">00:00</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label" data-i18n="colorsLabel">Цвета:</span>
+          <span id="colors-count">7</span>
+        </div>
+      </div>
+
+      <div id="message" class="message"></div>
+
+      <div class="instructions">
+        <h3 data-i18n="howToPlay">Как играть:</h3>
+        <p data-i18n="instructionsText">
+          Выберите цвет из палитры и кликните на ячейку игрового поля, чтобы
+          закрасить её. Для получения новых цветов перетащите два цвета в слоты
+          смешивания!
+        </p>
+      </div>
+
+      <!-- Секция контактов -->
+      <div class="contact-section">
+        <h3>Свяжитесь с нами</h3>
+        <p>Если у вас есть вопросы или предложения, напишите нам:</p>
+        <div class="contact-email">
+          <a href="mailto:qwerty12345@gmail.com">qwerty12345@gmail.com</a>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
