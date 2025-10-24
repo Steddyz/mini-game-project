@@ -213,6 +213,7 @@ class ColorPuzzleGame {
     this.currentMode = "random";
     this.currentLanguage = "ru";
     this.isMusicPlaying = false;
+    this.isDarkTheme = false;
 
     this.translations = {
       ru: {
@@ -285,6 +286,7 @@ class ColorPuzzleGame {
   }
 
   init() {
+    this.setupTheme();
     this.setupMusicControl();
     this.setupLanguageSelector();
     this.setupSizeSelector();
@@ -294,6 +296,42 @@ class ColorPuzzleGame {
     this.setupEventListeners();
     this.startTimer();
     this.updateStats();
+  }
+
+  setupTheme() {
+    this.themeBtn = document.getElementById("theme-btn");
+
+    // Проверяем сохраненную тему в localStorage
+    const savedTheme = localStorage.getItem("colorPuzzleTheme");
+    if (savedTheme === "dark") {
+      this.isDarkTheme = true;
+      document.body.classList.add("dark-theme");
+      this.themeBtn.textContent = "☀️";
+      this.themeBtn.title =
+        this.currentLanguage === "ru" ? "Светлая тема" : "Light theme";
+    }
+
+    this.themeBtn.addEventListener("click", () => {
+      this.toggleTheme();
+    });
+  }
+
+  toggleTheme() {
+    this.isDarkTheme = !this.isDarkTheme;
+
+    if (this.isDarkTheme) {
+      document.body.classList.add("dark-theme");
+      this.themeBtn.textContent = "☀️";
+      this.themeBtn.title =
+        this.currentLanguage === "ru" ? "Светлая тема" : "Light theme";
+      localStorage.setItem("colorPuzzleTheme", "dark");
+    } else {
+      document.body.classList.remove("dark-theme");
+      this.themeBtn.textContent = "🌙";
+      this.themeBtn.title =
+        this.currentLanguage === "ru" ? "Тёмная тема" : "Dark theme";
+      localStorage.setItem("colorPuzzleTheme", "light");
+    }
   }
 
   setupMusicControl() {
@@ -366,12 +404,21 @@ class ColorPuzzleGame {
     this.createColorPalette();
     this.setupMixing();
 
+    // Обновляем подсказки кнопок
     if (this.isMusicPlaying) {
       this.musicBtn.title =
         this.currentLanguage === "ru" ? "Выключить музыку" : "Mute music";
     } else {
       this.musicBtn.title =
         this.currentLanguage === "ru" ? "Включить музыку" : "Play music";
+    }
+
+    if (this.isDarkTheme) {
+      this.themeBtn.title =
+        this.currentLanguage === "ru" ? "Светлая тема" : "Light theme";
+    } else {
+      this.themeBtn.title =
+        this.currentLanguage === "ru" ? "Тёмная тема" : "Dark theme";
     }
   }
 
